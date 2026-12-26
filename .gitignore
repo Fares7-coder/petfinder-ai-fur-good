@@ -6,5 +6,6 @@ __pycache__/
 data/real/*
 !data/real/.gitkeep
 data/synthetic/*.csv
+docs/video_work/
 .env
 .DS_Store

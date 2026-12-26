@@ -1,3 +1,6 @@
+import io
+
+import pandas as pd
 import streamlit as st
 
 from furgood.features import PHOTO_FLAGS
@@ -54,25 +57,26 @@ with st.form("booster_form"):
     submitted = st.form_submit_button("Score this profile", icon=":material/photo_camera:", width="stretch")
 
 if submitted:
+    # Compute once on submit, then persist in session_state: Pro unlock buttons
+    # live outside the form, so their reruns must not wipe the results.
+    photo_verdict, photo_error, image_bytes, image_caption = None, None, None, None
     if uploaded is not None:
         sharp = photo_sharpness(uploaded)
         if sharp is None:
-            st.error("That file could not be read as an image. Scores below use the flags you ticked.",
-                     title="Unreadable photo")
+            photo_error = "That file could not be read as an image. Scores below use the flags you ticked."
         else:
-            st.image(uploaded, caption=f"Uploaded cover photo ({sharp['width']}x{sharp['height']})",
-                     alt=f"Uploaded cover photo of {pet_name or 'the pet'} submitted for scoring")
-            verdict = ("Our sharpness check suggests this photo may be blurry - consider ticking Blur "
-                       "and retaking it." if sharp["looks_blurry"] else
-                       "Sharpness check looks good - no blur flag suggested.")
-            st.info(verdict, title="Photo sharpness check")
+            image_bytes = uploaded.getvalue()
+            image_caption = f"Uploaded cover photo ({sharp['width']}x{sharp['height']})"
+            photo_verdict = ("Our sharpness check suggests this photo may be blurry - consider ticking Blur "
+                             "and retaking it." if sharp["looks_blurry"] else
+                             "Sharpness check looks good - no blur flag suggested.")
 
     yn = {"Yes": 1, "No": 2, "Not sure": 3}
     profile = {
         # Official encoding (breed_labels.csv): Type 1 = dog, 2 = cat.
-    "Type": 1 if pet_type == "Dog" else 2, "Age": int(age),
-    "Name": pet_name or "", "Breed1": 307,
-    "Breed2": 315 if mixed_breed == "Mixed breed" else 0,
+        "Type": 1 if pet_type == "Dog" else 2, "Age": int(age),
+        "Name": pet_name or "", "Breed1": 307,
+        "Breed2": 315 if mixed_breed == "Mixed breed" else 0,
         "Gender": {"Male": 1, "Female": 2, "Mixed": 3}[gender],
         "Fee": float(fee), "Vaccinated": yn[vaccinated], "Dewormed": yn[dewormed],
         "Sterilized": yn[sterilized],
@@ -83,11 +87,28 @@ if submitted:
     paw = predict_pawpularity(models, flags)
     adoption = predict_adoption(models, profile)
     score = booster_score(paw, adoption["prob_fast_30d"])
-
     st.session_state.booster_results.append(
         {"name": pet_name or "Unnamed", "pawpularity": paw, "score": score})
     # The matching Fur Points are claimed on the Community page.
+    st.session_state.last_booster = {
+        "pet_name": pet_name or "the pet", "flags": dict(flags), "profile": profile,
+        "paw": paw, "adoption": adoption, "score": score,
+        "tips": photo_tips(flags) + profile_tips(profile),
+        "photo_verdict": photo_verdict, "photo_error": photo_error,
+        "image_bytes": image_bytes, "image_caption": image_caption,
+    }
 
+result = st.session_state.get("last_booster")
+if result is not None:
+    if result["photo_error"]:
+        st.error(result["photo_error"], title="Unreadable photo")
+    if result["image_bytes"]:
+        st.image(io.BytesIO(result["image_bytes"]), caption=result["image_caption"],
+                 alt=f"Uploaded cover photo of {result['pet_name']} submitted for scoring")
+    if result["photo_verdict"]:
+        st.info(result["photo_verdict"], title="Photo sharpness check")
+
+    paw, adoption, score = result["paw"], result["adoption"], result["score"]
     m1, m2, m3, m4 = st.columns(4)
     m1.metric("Booster score", f"{score}/100", help="30% pawpularity + 70% P(adopted within 30 days) - weights reflect validated signal strength on the real data")
     m2.metric("Pawpularity score", f"{paw:.0f}/100",
@@ -97,7 +118,7 @@ if submitted:
     m4.metric("Expected adoption window", adoption["speed_label"])
     st.progress(score / 100, text=f"Booster score {score}/100 - expected within ~{adoption['expected_days']} days")
 
-    tips = photo_tips(flags) + profile_tips(profile)
+    tips = result["tips"]
     st.subheader("Top fixes first (free)")
     if tips:
         for tip in tips[:3]:
@@ -108,8 +129,7 @@ if submitted:
 
     st.subheader("Pro: every fix ranked by predicted gain")
     if st.session_state.pro_unlocked:
-        import pandas as pd
-        ranked = pd.DataFrame(what_if_photo(models, flags))
+        ranked = pd.DataFrame(what_if_photo(models, result["flags"]))
         if ranked.empty:
             st.write("Nothing to fix - all photo flags are already in their best state.")
         else:

@@ -4,21 +4,23 @@ Deadline: **28 Feb 2027, 23:59 UTC**. Unsubmitted drafts are NOT judged.
 
 ## Before submitting (in order)
 
-- [ ] Drop real `train.csv` files into `data/real/` (see DATA_SETUP.md), re-run
-      `python scripts/train_models.py`, confirm `models/metrics.json` says `real`.
-- [ ] Re-run `notebooks/furgood_booster_notebook.ipynb` on Kaggle (attach both
-      starter datasets as notebook inputs) or locally; paste headline metrics into
-      `docs/WRITEUP.md` (remove every `REPLACE-AFTER-REAL-DATA-RUN` / synthetic caveat
-      that no longer applies; keep the honest limitations).
+- [x] Real `train.csv` files in `data/real/` (verified mirrors, DATA_SETUP.md);
+      retrained — `models/metrics.json` says `real` for both tasks.
+- [x] Notebook executed on real data locally with zero errors; real headline metrics
+      in `docs/WRITEUP.md`. (Re-run once on Kaggle with originals attached at submit time.)
 - [ ] Deploy the Streamlit app (Streamlit Community Cloud is free): repo must contain
-      `streamlit_app.py` + `requirements.txt`. Test the public URL in incognito on a
-      phone-sized window. Confirm it stays up (judging runs to ~30 Apr 2027).
-- [ ] Push the repo to a **public GitHub** repo (no `data/real/`, no secrets;
-      `.gitignore` already covers both). Add MIT licence file.
-- [ ] Record the ≤3:00 video per VIDEO_SCRIPT.md; upload to YouTube (unlisted OK),
-      enable captions, verify the link plays incognito.
-- [ ] Capture Media Gallery assets: cover image (`docs/cover.png`), screenshots of
-      all 5 pages, video thumbnail.
+      `streamlit_app.py` + `requirements.txt` (both committed). Test the public URL in
+      incognito on a phone-sized window. Confirm it stays up (judging ~30 Apr 2027).
+      ← needs the owner's GitHub login (OAuth) — the only manual step.
+- [ ] Push this repo to a **public GitHub** repo (no `data/real/`, no secrets;
+      `.gitignore` already covers both; MIT licence included; local git history ready:
+      `git push` after adding the remote). ← needs the owner's GitHub login.
+- [x] Demo video built: `docs/demo_video.mp4` (1:47, TTS narration + burned captions;
+      `scripts/build_video.py`). Upload to YouTube (unlisted OK), enable captions,
+      verify the link plays incognito. ← upload needs the owner's Google login;
+      re-recording with own voice per VIDEO_SCRIPT.md is optional polish.
+- [x] Media Gallery assets ready: cover (`docs/cover.png`), 7 screenshots
+      (`docs/screenshots/01–07_*.png`, from `scripts/capture_screenshots.py`).
 - [ ] On Kaggle: create the Writeup from `docs/WRITEUP.md` (≤1,500 words; currently
       ~810 — add real-data results), attach the **public** notebook under Project
       Files, add Media Gallery, paste live-demo + GitHub + video links.
