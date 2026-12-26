@@ -2,12 +2,15 @@
 from __future__ import annotations
 
 import io
+from pathlib import Path
 
 import numpy as np
 import streamlit as st
 from PIL import Image
 
 from .predict import load_models
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 @st.cache_resource(show_spinner="Loading FurGood models...")
@@ -36,9 +39,25 @@ def photo_sharpness(uploaded) -> dict | None:
 
 def data_banner() -> None:
     """Tell judges plainly whether models were trained on real or synthetic data."""
+    import json
+
     from .train import find_real_files
     found = find_real_files()
-    if found["adoption"] and found["pawpularity"]:
+    # Deployed from the public repo, the raw CSVs are (correctly) not shipped;
+    # the bundled models' metrics.json records their training provenance.
+    metrics_path = ROOT / "models" / "metrics.json"
+    sources = {}
+    if metrics_path.exists():
+        try:
+            sources = json.loads(metrics_path.read_text(encoding="utf-8")).get("data_sources", {})
+        except Exception:
+            sources = {}
+    both_real = all(str(sources.get(k, "")).startswith("real") for k in ("adoption", "pawpularity"))
+    if both_real:
+        st.success("Models trained on the real PetFinder.my starter datasets "
+                   "(see models/metrics.json provenance; raw competition data is not redistributed in this repo).",
+                   title="Real-data mode")
+    elif found["adoption"] and found["pawpularity"]:
         st.success("Models trained on the real PetFinder.my starter datasets in data/real/.",
                    title="Real-data mode")
     elif found["adoption"] or found["pawpularity"]:

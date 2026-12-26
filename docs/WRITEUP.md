@@ -56,8 +56,8 @@ Pawpularity (9,912 photos) — via the exact feature code deployed in the app
 
 Method: mean baselines first, then Ridge/logistic vs histogram gradient boosting under
 5-fold CV, final model selected by CV (not by hunch). Permutation importance drives the
-app's tips. Error analysis is per-class and per pet type; mid-window pets (8–90 days)
-are hardest, which is why the app shows a window + probability, never a promised day.
+app's tips. Error analysis is per-class and per pet type; extreme buckets are hardest
+(same-day MAE ≈2.4), which is why the app shows a window + probability, never a promised day.
 
 Headline results on the **real** starter files (14,993 adoption profiles; 9,912 pawpularity
 photos), 5-fold CV: **Pawpularity from metadata flags alone: R² ≈ 0.00** (RMSE 20.6 =

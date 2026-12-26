@@ -61,7 +61,7 @@ def _load_adoption() -> tuple[pd.DataFrame, str]:
     """Real file wins if present; otherwise synthetic demo file."""
     real = _find_real("adoption")
     if real is not None:
-        return pd.read_csv(real), f"real ({real})"
+        return pd.read_csv(real), f"real ({real.name})"
     from .synthetic import make_adoption
     return make_adoption(), "synthetic demo (shaped like real train.csv)"
 
@@ -69,7 +69,7 @@ def _load_adoption() -> tuple[pd.DataFrame, str]:
 def _load_pawpularity() -> tuple[pd.DataFrame, str]:
     real = _find_real("pawpularity", "pawpular")
     if real is not None:
-        return pd.read_csv(real), f"real ({real})"
+        return pd.read_csv(real), f"real ({real.name})"
     from .synthetic import make_pawpularity
     return make_pawpularity(), "synthetic demo (shaped like real train.csv)"
 

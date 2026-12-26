@@ -119,7 +119,7 @@
     ]
   },
   "data_sources": {
-    "pawpularity": "real (C:\\Users\\fares\\Downloads\\kaggle\\petfinder-ai-fur-good\\data\\real\\pawpularity_train.csv)",
-    "adoption": "real (C:\\Users\\fares\\Downloads\\kaggle\\petfinder-ai-fur-good\\data\\real\\adoption_train.csv)"
+    "pawpularity": "real (pawpularity_train.csv)",
+    "adoption": "real (adoption_train.csv)"
   }
 }
