@@ -1,0 +1,125 @@
+{
+  "pawpularity": {
+    "source": "real (C:\\Users\\fares\\Downloads\\kaggle\\petfinder-ai-fur-good\\data\\real\\pawpularity_train.csv)",
+    "rows": 9912,
+    "features": [
+      "Subject Focus",
+      "Eyes",
+      "Face",
+      "Near",
+      "Action",
+      "Accessory",
+      "Group",
+      "Collage",
+      "Human",
+      "Occlusion",
+      "Info",
+      "Blur"
+    ],
+    "mean_baseline": {
+      "rmse": 20.591,
+      "mae": 15.426,
+      "r2": 0.0
+    },
+    "ridge_cv": {
+      "rmse": 20.595,
+      "mae": 15.424,
+      "r2": -0.0
+    },
+    "hgb_cv": {
+      "rmse": 20.709,
+      "mae": 15.512,
+      "r2": -0.012
+    },
+    "selected_model": "ridge",
+    "importances": {
+      "Eyes": 0.051,
+      "Face": 0.027,
+      "Blur": 0.02,
+      "Group": 0.01,
+      "Near": 0.005,
+      "Info": 0.002,
+      "Human": 0.001,
+      "Occlusion": 0.0
+    }
+  },
+  "adoption": {
+    "source": "real (C:\\Users\\fares\\Downloads\\kaggle\\petfinder-ai-fur-good\\data\\real\\adoption_train.csv)",
+    "rows": 14993,
+    "features": [
+      "is_dog",
+      "age_months_log",
+      "gender_male",
+      "fee_log",
+      "fee_missing",
+      "vaccinated_yes",
+      "dewormed_yes",
+      "sterilized_yes",
+      "health",
+      "quantity",
+      "photo_amt",
+      "video_amt",
+      "maturity_size",
+      "fur_length",
+      "desc_words_log",
+      "desc_sentiment",
+      "desc_has_exclaim",
+      "name_present",
+      "mixed_breed"
+    ],
+    "speed_mean_baseline": {
+      "rmse": 1.177,
+      "mae": 1.041,
+      "r2": 0.0
+    },
+    "speed_ridge_cv": {
+      "rmse": 1.13,
+      "mae": 0.968,
+      "r2": 0.079
+    },
+    "speed_hgb_cv": {
+      "rmse": 1.096,
+      "mae": 0.924,
+      "r2": 0.134
+    },
+    "speed_selected_model": "hgb",
+    "speed_distribution": {
+      "0": 410,
+      "1": 3090,
+      "2": 4037,
+      "3": 3259,
+      "4": 4197
+    },
+    "importances": {
+      "age_months_log": 0.107,
+      "fur_length": 0.028,
+      "is_dog": 0.026,
+      "quantity": 0.026,
+      "maturity_size": 0.024,
+      "desc_words_log": 0.022,
+      "photo_amt": 0.019,
+      "mixed_breed": 0.018
+    },
+    "fast_auc_cv": 0.682,
+    "fast_logit_auc_cv": 0.645,
+    "fast_selected_model": "hgb"
+  },
+  "bot_filter": {
+    "source": "synthetic session logs (no real clickstream in starter data)",
+    "rows": 2000,
+    "bot_share": 0.2,
+    "auc_holdout": 0.976,
+    "features": [
+      "actions_per_min",
+      "unique_pets_per_min",
+      "repeat_action_ratio",
+      "account_age_days_log",
+      "profile_complete_ratio",
+      "donation_zscore"
+    ]
+  },
+  "data_sources": {
+    "pawpularity": "real (C:\\Users\\fares\\Downloads\\kaggle\\petfinder-ai-fur-good\\data\\real\\pawpularity_train.csv)",
+    "adoption": "real (C:\\Users\\fares\\Downloads\\kaggle\\petfinder-ai-fur-good\\data\\real\\adoption_train.csv)"
+  }
+}
