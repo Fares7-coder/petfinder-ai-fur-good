@@ -15,7 +15,7 @@ budget for expensive AI tools. We built the add-on that fixes both leaks with mo
 that cost almost nothing to run. (We never scrape PetFinder.my; the demo uses the
 starter datasets and clearly-labelled synthetic example pets.)
 
-## The system (live demo: LINK-TO-REPLACE)
+## The system (live demo: https://furgood-booster.streamlit.app/)
 
 **1. Boost my pet (Premium feature).** A rescuer pastes any profile and ticks its cover
 photo's 12 composition flags (optional photo upload adds a sharpness check for Blur).
@@ -38,7 +38,7 @@ sharing (simulated), a pet-care quiz and donating earn Fur Points. Verified poin
 unlock a sponsor pool at RM0.05/point (RM500/day cap, simulated). Every claim passes a
 bot classifier (below); burst-farmed points earn nothing.
 
-## Data science (public Kaggle notebook: LINK-TO-REPLACE)
+## Data science (public Kaggle notebook attached in Project Files)
 
 Models use the two starter datasets — Adoption Prediction (14,993 profiles) and
 Pawpularity (9,912 photos) — via the exact feature code deployed in the app
@@ -94,7 +94,9 @@ documented synthetic data with identical columns and says so in its output.
 
 ## Links
 
-Live demo: LINK-TO-REPLACE · Kaggle notebook (Project Files): LINK-TO-REPLACE ·
-GitHub: LINK-TO-REPLACE · Demo video (≤3 min): LINK-TO-REPLACE
+Live demo: https://furgood-booster.streamlit.app/ · GitHub:
+https://github.com/Fares7-coder/petfinder-ai-fur-good · Demo video (≤3 min):
+https://youtu.be/4a8bgb4xijk · Kaggle writeup:
+https://www.kaggle.com/competitions/petfinder-ai-fur-good/writeups/furgood-booster-better-listings-funded-pets-fa
 Demo shelter code for Pro (judges): `SHELTER2027` — shown in the app UI; no credentials
 or API keys are needed anywhere in this demo.
